@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>నేటి లోహ ధరలు – బంగారం, వెండి, రాగి | gold.udata.in</title>
+<meta name="description" content="నేటి బంగారం ధర, వెండి ధర, రాగి ధర భారతదేశంలో. 24 కేరట్, 22 కేరట్ బంగారం గ్రాముకు ధర. Live metal prices India in Telugu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu&family=Noto+Sans+Telugu:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:        #0A0A0C;
+  --surface:   #111115;
+  --surface2:  #18181E;
+  --border:    rgba(255,255,255,0.07);
+  --border2:   rgba(255,255,255,0.12);
+  --text:      #F4F2EE;
+  --muted:     #6B6878;
+  --dim:       #3A3848;
+
+  --gold:      #C9922A;
+  --gold-hi:   #F0C060;
+  --gold-glow: rgba(201,146,42,0.12);
+  --silver:    #9BA8B5;
+  --silver-hi: #CDD6DF;
+  --silver-glow: rgba(155,168,181,0.08);
+  --copper:    #B55828;
+  --copper-hi: #E07848;
+  --copper-glow: rgba(181,88,40,0.10);
+
+  --green: #3DD68C;
+  --red:   #F26B6B;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Noto Sans Telugu', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle texture */
+body::before {
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 900px 500px at 50% -100px, rgba(201,146,42,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 0% 60%, rgba(181,88,40,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 400px 300px at 100% 80%, rgba(155,168,181,0.04) 0%, transparent 60%);
+}
+
+.wrap {
+  position: relative; z-index:1;
+  max-width: 1020px; margin:0 auto; padding: 0 18px;
+}
+
+/* ─── TOP BAR ─── */
+.topbar {
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 18px 0 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand { display:flex; flex-direction:column; gap:3px; }
+
+.brand-top {
+  display:flex; align-items:baseline; gap:10px;
+}
+
+.brand-title {
+  font-family: 'Noto Sans Telugu', sans-serif;
+  font-size: 1.3rem; font-weight: 700;
+  background: linear-gradient(110deg, var(--gold-hi), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  line-height: 1;
+}
+
+.brand-en {
+  font-size: 0.65rem; color: var(--muted);
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+.brand-domain {
+  font-size: 0.6rem; color: var(--dim);
+  letter-spacing: 0.1em;
+}
+
+.topbar-right { display:flex; align-items:center; gap:10px; }
+
+.live-pill {
+  display:flex; align-items:center; gap:5px;
+  background: rgba(61,214,140,0.1); border: 1px solid rgba(61,214,140,0.22);
+  border-radius:100px; padding:3px 9px;
+  font-size:0.6rem; font-weight:600; letter-spacing:0.1em; color:var(--green);
+}
+.live-pill::before {
+  content:''; width:5px; height:5px; border-radius:50%;
+  background:var(--green); animation: blink 1.8s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:0.25} }
+
+.refresh-btn {
+  display:flex; align-items:center; gap:5px;
+  background:var(--surface2); border:1px solid var(--border2); color:var(--muted);
+  border-radius:7px; padding:5px 11px;
+  font-family:'Inter',sans-serif; font-size:0.7rem; font-weight:500;
+  cursor:pointer; transition: all 0.2s;
+}
+.refresh-btn:hover { color:var(--text); border-color:rgba(255,255,255,0.2); }
+.refresh-btn.spin svg { animation: rotate 0.7s linear infinite; }
+@keyframes rotate { to{transform:rotate(360deg)} }
+
+/* ─── HERO ─── */
+.hero {
+  padding:30px 0 22px;
+  display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap;
+}
+
+.hero-left h1 {
+  font-family: 'Noto Sans Telugu', sans-serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+  font-weight: 700; line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.hero-left h1 .accent {
+  background: linear-gradient(110deg, var(--gold-hi), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.hero-left .subtitle {
+  margin-top: 7px;
+  font-size: 0.78rem; color: var(--muted);
+  font-family: 'Noto Sans Telugu', sans-serif;
+}
+
+.hero-right { text-align:right; flex-shrink:0; }
+
+.clock {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; color: var(--muted); line-height: 2;
+}
+
+.market-badge {
+  display:inline-flex; align-items:center; gap:4px;
+  padding:2px 9px; border-radius:5px; margin-top:3px;
+  font-family:'JetBrains Mono',monospace; font-size:0.6rem; font-weight:500;
+}
+.mopen  { background:rgba(61,214,140,0.1);  color:var(--green); border:1px solid rgba(61,214,140,0.2); }
+.mclose { background:rgba(242,107,107,0.1); color:var(--red);   border:1px solid rgba(242,107,107,0.2); }
+
+/* ─── SOURCE NOTE ─── */
+.source-note {
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:9px; padding:8px 14px; margin-bottom:22px;
+  font-size:0.68rem; color:var(--muted);
+}
+.src-badge {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:4px; padding:1px 7px;
+  font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--gold-hi);
+}
+.source-note .sep { color:var(--dim); }
+#rateTs { margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--dim); }
+
+/* ─── ERROR BOX ─── */
+.err-box {
+  display:none;
+  background: rgba(242,107,107,0.07); border:1px solid rgba(242,107,107,0.2);
+  border-radius:9px; padding:10px 14px; margin-bottom:16px;
+  font-size:0.75rem; color:#F9A8A8; line-height:1.6;
+}
+
+/* ─── METAL SECTION ─── */
+.metal-section { margin-bottom:26px; }
+
+.section-head {
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;
+}
+
+.section-label { display:flex; align-items:center; gap:9px; }
+
+.dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+
+.section-label h2 {
+  font-family:'Noto Sans Telugu',sans-serif;
+  font-size:1.2rem; font-weight:700; line-height:1;
+}
+.section-label .en-name {
+  font-family:'Inter',sans-serif; font-size:0.7rem;
+  color:var(--muted); font-weight:400; margin-left:2px;
+}
+
+.chg {
+  font-family:'JetBrains Mono',monospace; font-size:0.68rem; font-weight:500;
+  padding:2px 8px; border-radius:5px;
+}
+.chg-up   { background:rgba(61,214,140,0.1);  color:var(--green); }
+.chg-down { background:rgba(242,107,107,0.1); color:var(--red); }
+.chg-na   { background:var(--surface2); color:var(--muted); }
+
+/* ─── TABLE ─── */
+.price-table {
+  background:var(--surface); border:1px solid var(--border); border-radius:11px; overflow:hidden;
+}
+
+.thead {
+  display:grid; grid-template-columns: 1fr 140px 140px;
+  padding:7px 16px; background:var(--surface2); border-bottom:1px solid var(--border);
+}
+.thead span {
+  font-size:0.57rem; font-weight:600; letter-spacing:0.13em; text-transform:uppercase;
+  color:var(--dim); text-align:right;
+}
+.thead span:first-child { text-align:left; }
+
+.prow {
+  display:grid; grid-template-columns: 1fr 140px 140px;
+  align-items:center; padding:12px 16px;
+  border-bottom:1px solid var(--border); transition:background 0.15s;
+}
+.prow:last-child { border-bottom:none; }
+.prow:hover { background: rgba(255,255,255,0.015); }
+
+.prow.feat { background: var(--gold-glow); }
+.silver-section .prow.feat  { background: var(--silver-glow); }
+.copper-section .prow.feat  { background: var(--copper-glow); }
+
+.rname {
+  font-family:'Noto Sans Telugu',sans-serif;
+  font-size:0.82rem; font-weight:600; line-height:1.3;
+}
+
+.rpurity {
+  font-size:0.62rem; color:var(--muted); margin-top:2px;
+  font-family:'Inter',sans-serif;
+}
+
+.rprice { text-align:right; }
+
+.pval {
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.9rem; font-weight:500;
+}
+.pval.big { font-size:1.1rem; font-weight:600; }
+
+.punit { font-size:0.58rem; color:var(--muted); margin-top:1px; }
+
+/* skeleton */
+.sk {
+  display:inline-block; height:0.85em; min-width:70px; border-radius:4px;
+  background:linear-gradient(90deg,var(--surface2) 25%,rgba(255,255,255,0.04) 50%,var(--surface2) 75%);
+  background-size:300% 100%; animation:shimmer 1.3s infinite;
+}
+@keyframes shimmer { 0%{background-position:200% 0}100%{background-position:-200% 0} }
+
+/* stale warning */
+.stale-warn {
+  display:none;
+  background:rgba(240,192,96,0.08); border:1px solid rgba(240,192,96,0.2);
+  border-radius:7px; padding:6px 12px; margin-bottom:12px;
+  font-size:0.7rem; color:#F0C060;
+}
+
+/* ─── STATUS ─── */
+.status-bar {
+  padding:8px 0 4px; font-size:0.68rem; color:var(--muted);
+  font-family:'JetBrains Mono',monospace;
+}
+
+/* ─── DISCLAIMER ─── */
+.disclaimer {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:10px; padding:13px 16px; margin:20px 0;
+  font-size:0.68rem; color:var(--dim); line-height:1.8;
+  font-family:'Inter',sans-serif;
+}
+.disclaimer strong { color:var(--muted); }
+.disclaimer a { color:var(--gold-hi); text-decoration:none; }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top:1px solid var(--border); padding:14px 0 18px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:0.62rem; color:var(--dim); flex-wrap:wrap; gap:8px;
+  font-family:'Inter',sans-serif;
+}
+footer a { color:var(--gold); text-decoration:none; }
+
+/* ─── ANIMATIONS ─── */
+.metal-section {
+  opacity:0; transform:translateY(14px);
+  animation:fadeUp 0.4s ease forwards;
+}
+.metal-section:nth-child(1){animation-delay:0.05s}
+.metal-section:nth-child(2){animation-delay:0.14s}
+.metal-section:nth-child(3){animation-delay:0.23s}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:580px){
+  .thead,.prow{grid-template-columns:1fr 105px 105px}
+  .pval.big{font-size:0.95rem}
+}
+@media(max-width:420px){
+  .thead,.prow{grid-template-columns:1fr 88px 88px}
+  .pval{font-size:0.78rem} .pval.big{font-size:0.85rem}
+  .topbar-right .live-pill{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-top">
+        <span class="brand-title">నేటి ధరలు</span>
+        <span class="brand-en">Metal Prices · India</span>
+      </div>
+      <span class="brand-domain">gold.udata.in</span>
+    </div>
+    <div class="topbar-right">
+      <span class="live-pill">LIVE</span>
+      <button class="refresh-btn" id="refreshBtn" onclick="loadPrices()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M1 4v6h6M23 20v-6h-6"/>
+          <path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/>
+        </svg>
+        రిఫ్రెష్
+      </button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <h1><span class="accent">బంగారం</span> · వెండి · రాగి<br>నేటి ధరలు</h1>
+      <p class="subtitle">గ్రాముకు &amp; 10 గ్రాముకు ధర — భారతదేశం</p>
+    </div>
+    <div class="hero-right">
+      <div class="clock" id="dateDisp">—</div>
+      <div class="clock" id="timeDisp">—</div>
+      <div id="mktBadge"></div>
+    </div>
+  </div>
+
+  <!-- SOURCE NOTE -->
+  <div class="source-note">
+    <span>📡 మూలం:</span>
+    <span class="src-badge">goodreturns.in</span>
+    <span class="src-badge">ibjarates.com</span>
+    <span class="sep">·</span>
+    <span>సర్వర్ ద్వారా స్క్రాప్ చేయబడింది · ప్రతి 15 నిమిషాలకు అప్‌డేట్</span>
+    <span id="rateTs">—</span>
+  </div>
+
+  <div id="errBox" class="err-box"></div>
+  <div id="staleWarn" class="stale-warn">⚠️ డేటా కొంచెం పాతది (సర్వర్ కు కనెక్ట్ కాలేదు). చివరి తెలిసిన ధరలు చూపిస్తున్నాం.</div>
+
+  <!-- GOLD -->
+  <div class="metal-section gold-section">
+    <div class="section-head">
+      <div class="section-label">
+        <div class="dot" style="background:var(--gold)"></div>
+        <h2 style="color:var(--gold-hi)">బంగారం <span class="en-name">Gold</span></h2>
+      </div>
+      <span id="goldChg" class="chg chg-na">లోడ్…</span>
+    </div>
+    <div class="price-table">
+      <div class="thead">
+        <span>రకం &amp; స్వచ్ఛత</span>
+        <span>గ్రాముకు</span>
+        <span>10 గ్రాముకు</span>
+      </div>
+      <div id="goldRows"></div>
+    </div>
+  </div>
+
+  <!-- SILVER -->
+  <div class="metal-section silver-section">
+    <div class="section-head">
+      <div class="section-label">
+        <div class="dot" style="background:var(--silver)"></div>
+        <h2 style="color:var(--silver-hi)">వెండి <span class="en-name">Silver</span></h2>
+      </div>
+      <span id="silverChg" class="chg chg-na">లోడ్…</span>
+    </div>
+    <div class="price-table">
+      <div class="thead">
+        <span>రకం &amp; స్వచ్ఛత</span>
+        <span>గ్రాముకు</span>
+        <span>10 గ్రాముకు</span>
+      </div>
+      <div id="silverRows"></div>
+    </div>
+  </div>
+
+  <!-- COPPER -->
+  <div class="metal-section copper-section">
+    <div class="section-head">
+      <div class="section-label">
+        <div class="dot" style="background:var(--copper)"></div>
+        <h2 style="color:var(--copper-hi)">రాగి <span class="en-name">Copper</span></h2>
+      </div>
+      <span id="copperChg" class="chg chg-na">—</span>
+    </div>
+    <div class="price-table">
+      <div class="thead">
+        <span>రకం &amp; స్వచ్ఛత</span>
+        <span>గ్రాముకు</span>
+        <span>10 గ్రాముకు</span>
+      </div>
+      <div id="copperRows"></div>
+    </div>
+  </div>
+
+  <div class="status-bar" id="statusBar">⏳ ధరలు తీసుకువస్తున్నాం...</div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <strong>📌 గమనిక:</strong> ఈ ధరలు <a href="https://goodreturns.in" target="_blank">goodreturns.in</a> మరియు <a href="https://ibjarates.com" target="_blank">ibjarates.com</a> నుండి సేకరించబడతాయి.
+    అసలు నగల దుకాణాలలో ధరలు కొంచెం తేడాగా ఉండవచ్చు — మేకింగ్ చార్జీలు, GST (బంగారం/వెండిపై 3%, రాగిపై 18%) వేరే ఉంటాయి.
+    ఖచ్చితమైన ధర కోసం మీ స్థానిక నగల వ్యాపారిని సంప్రదించండి.
+    <br><br>
+    <strong>కేరట్ అంటే ఏమిటి:</strong>
+    24K (999) = 99.9% స్వచ్ఛమైన బంగారం · పెట్టుబడికి అనుకూలం ·
+    22K (916) = 91.6% స్వచ్ఛమైన బంగారం · నగలకు అనుకూలం (BIS హాల్‌మార్క్) ·
+    18K (750) = 75% · రోజువారీ నగలు ·
+    14K (585) = 58.5% · ఫ్యాషన్ నగలు.
+    <br>
+    <strong>వెండి స్వచ్ఛత:</strong>
+    999 = మొత్తం స్వచ్ఛమైన వెండి (పెట్టుబడి) ·
+    925 = స్టెర్లింగ్ సిల్వర్ (నగలు) ·
+    800 = సాంప్రదాయ వెండి సామాన్లు.
+  </div>
+
+  <footer>
+    <span>© 2025 <a href="https://udata.in" target="_blank">udata.in</a> · gold.udata.in</span>
+    <span>ఆర్థిక సలహా కాదు · ధరలు సూచన మాత్రమే</span>
+  </footer>
+
+</div><!-- /wrap -->
+
+<script>
+// ─── CLOCK ────────────────────────────────────────────────────────
+function tick() {
+  const now = new Date();
+  document.getElementById('dateDisp').textContent =
+    now.toLocaleDateString('te-IN', {weekday:'short',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('timeDisp').textContent =
+    'IST ' + now.toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+
+  const d=now.getDay(), h=now.getHours(), m=now.getMinutes();
+  const wd = d>=1&&d<=5, sat = d===6;
+  const open = (wd && h>=9 && (h<23||(h===23&&m<=30))) || (sat && h>=9 && h<14);
+  document.getElementById('mktBadge').innerHTML = open
+    ? '<span class="market-badge mopen">⬤ MCX తెరచి</span>'
+    : '<span class="market-badge mclose">⬤ MCX మూసి</span>';
+}
+
+// ─── FORMAT ───────────────────────────────────────────────────────
+function inr(n) {
+  if (n == null || isNaN(n)) return '—';
+  return '₹' + Number(n).toLocaleString('en-IN', {
+    minimumFractionDigits: n < 100 ? 2 : 0,
+    maximumFractionDigits: n < 100 ? 2 : 0
+  });
+}
+
+function sk() { return '<span class="sk"></span>'; }
+
+// ─── SKELETON ROWS ────────────────────────────────────────────────
+function skelRows(n) {
+  return Array.from({length:n},(_,i)=>`
+    <div class="prow${i===0?' feat':''}">
+      <div><div class="rname">${sk()}</div><div class="rpurity" style="margin-top:4px">${sk()}</div></div>
+      <div class="rprice">${sk()}</div>
+      <div class="rprice">${sk()}</div>
+    </div>`).join('');
+}
+
+// ─── BUILD ROW ────────────────────────────────────────────────────
+function row(tel, en, purity, p1, p10, cls, feat) {
+  return `
+    <div class="prow${feat?' feat':''}">
+      <div>
+        <div class="rname" style="color:${cls==='g'?'var(--gold-hi)':cls==='s'?'var(--silver-hi)':'var(--copper-hi)'}">${tel}</div>
+        <div class="rpurity">${en} · ${purity}</div>
+      </div>
+      <div class="rprice">
+        <div class="pval${feat?' big':''}">${inr(p1)}</div>
+        <div class="punit">గ్రాముకు</div>
+      </div>
+      <div class="rprice">
+        <div class="pval${feat?' big':''}">${inr(p10)}</div>
+        <div class="punit">10 గ్రాముకు</div>
+      </div>
+    </div>`;
+}
+
+// ─── LOAD ─────────────────────────────────────────────────────────
+let timer;
+
+async function loadPrices() {
+  const btn = document.getElementById('refreshBtn');
+  btn.classList.add('spin');
+  document.getElementById('statusBar').textContent = '⏳ సర్వర్ నుండి ధరలు తీసుకువస్తున్నాం...';
+  document.getElementById('errBox').style.display = 'none';
+  document.getElementById('staleWarn').style.display = 'none';
+  document.getElementById('goldRows').innerHTML   = skelRows(4);
+  document.getElementById('silverRows').innerHTML = skelRows(3);
+  document.getElementById('copperRows').innerHTML = skelRows(2);
+  clearTimeout(timer);
+
+  try {
+    const res  = await fetch('/api/prices');
+    const data = await res.json();
+
+    if (!res.ok || !data.ok) throw new Error(data.error || 'Server returned error');
+
+    if (data.stale) {
+      document.getElementById('staleWarn').style.display = 'block';
+    }
+
+    const g = data.gold;
+    const s = data.silver;
+    const c = data.copper;
+
+    // GOLD
+    document.getElementById('goldRows').innerHTML = [
+      row('24 కేరట్ బంగారం (999)', '24K Gold', '99.9% స్వచ్ఛమైనది · పెట్టుబడి / నాణేలు', g.g24_per_gram, g.g24_per_10gram, 'g', true),
+      row('22 కేరట్ బంగారం (916)', '22K Gold', '91.6% · BIS 916 హాల్‌మార్క్ · నగలు',   g.g22_per_gram, g.g22_per_10gram, 'g', false),
+      row('18 కేరట్ బంగారం (750)', '18K Gold', '75% · రోజువారీ నగలు',                    g.g18_per_gram, g.g18_per_10gram, 'g', false),
+      row('14 కేరట్ బంగారం (585)', '14K Gold', '58.5% · ఫ్యాషన్ నగలు',                   g.g14_per_gram, g.g14_per_10gram, 'g', false),
+    ].join('');
+
+    // No % change from scraping; show "—"
+    document.getElementById('goldChg').className = 'chg chg-na';
+    document.getElementById('goldChg').textContent = 'నేటి ధర';
+
+    // SILVER
+    document.getElementById('silverRows').innerHTML = [
+      row('వెండి 999 (స్వచ్ఛమైన)', 'Fine Silver 999', '99.9% · పెట్టుబడి నాణేలు',             s.s999_per_gram, s.s999_per_10gram, 's', true),
+      row('వెండి 925 (స్టెర్లింగ్)', 'Sterling Silver', '92.5% · BIS 925 · నగలు',              s.s925_per_gram, s.s925_per_10gram, 's', false),
+      row('వెండి 800', 'Silver 800', '80% · సాంప్రదాయ వెండి సామాన్లు',                         s.s800_per_gram, s.s800_per_10gram, 's', false),
+    ].join('');
+
+    document.getElementById('silverChg').className = 'chg chg-na';
+    document.getElementById('silverChg').textContent = 'నేటి ధర';
+
+    // COPPER
+    document.getElementById('copperRows').innerHTML = [
+      row('రాగి 99.9% (ఎలెక్ట్రో)', 'Electrolytic Copper', '99.9% · LME Cathode · పరిశ్రమ',    c.c999_per_gram, c.c999_per_10gram, 'c', true),
+      row('రాగి 99% (వాణిజ్య)', 'Commercial Copper', '99% · సాధారణ వినియోగం',                    c.c99_per_gram,  c.c99_per_10gram,  'c', false),
+    ].join('');
+
+    document.getElementById('copperChg').className = 'chg chg-na';
+    document.getElementById('copperChg').textContent = 'నేటి ధర';
+
+    const updAt = data.updated_ist || '—';
+    document.getElementById('rateTs').textContent = 'అప్‌డేట్: ' + updAt;
+    document.getElementById('statusBar').textContent =
+      '✅ ధరలు విజయవంతంగా లోడ్ అయ్యాయి · ప్రతి 15 నిమిషాలకు రిఫ్రెష్ అవుతాయి';
+
+  } catch(err) {
+    console.error(err);
+    const eb = document.getElementById('errBox');
+    eb.innerHTML = `⚠️ ధరలు లోడ్ కాలేదు: <strong>${err.message}</strong><br>సర్వర్ రన్ అవుతుందా? <code>node server.js</code> రన్ చేయండి. లేదా కొంచెం ఆగి రిఫ్రెష్ చేయండి.`;
+    eb.style.display = 'block';
+    document.getElementById('statusBar').textContent = '⚠️ లోడ్ విఫలమైంది';
+    ['goldRows','silverRows','copperRows'].forEach(id => {
+      document.getElementById(id).innerHTML =
+        `<div class="prow"><div class="rname" style="color:var(--muted);grid-column:1/-1">ధరలు అందుబాటులో లేవు. రిఫ్రెష్ చేయండి.</div><div></div><div></div></div>`;
+    });
+  }
+
+  btn.classList.remove('spin');
+  timer = setTimeout(loadPrices, 15 * 60 * 1000);
+}
+
+// ─── BOOT ─────────────────────────────────────────────────────────
+tick();
+setInterval(tick, 1000);
+loadPrices();
+</script>
+</body>
+</html>

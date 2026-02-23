@@ -1,0 +1,14 @@
+{
+  "name": "gold-udata-in",
+  "version": "1.0.0",
+  "description": "Live metal prices for gold.udata.in",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "dependencies": {}
+}
