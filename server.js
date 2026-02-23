@@ -86,6 +86,9 @@ async function fetchFromAPI() {
     getJSON('https://open.er-api.com/v6/latest/USD').catch(() => null),
   ]);
 
+  // Log raw response to help diagnose any API issues
+  console.log('[API] Raw metals.dev response:', JSON.stringify(metals).slice(0, 300));
+
   if (!metals?.metals) throw new Error('metals.dev bad response: ' + JSON.stringify(metals).slice(0, 200));
 
   const m = metals.metals;
@@ -180,6 +183,24 @@ http.createServer(async (req, res) => {
     } catch(err) {
       res.writeHead(500, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ ok: false, error: err.message }));
+    }
+    return;
+  }
+
+  if (pathname === '/debug') {
+    // Shows raw metals.dev response — useful for diagnosing API key / field issues
+    if (!METALS_KEY) {
+      res.writeHead(200, { 'Content-Type': 'text/plain' });
+      res.end('METALS_API_KEY is not set in environment variables.');
+      return;
+    }
+    try {
+      const raw = await getJSON(`https://api.metals.dev/v1/latest?api_key=${METALS_KEY}&currency=INR&unit=g`);
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify(raw, null, 2));
+    } catch(e) {
+      res.writeHead(500, { 'Content-Type': 'text/plain' });
+      res.end('Error: ' + e.message);
     }
     return;
   }
