@@ -273,9 +273,9 @@ footer a{color:var(--gold);text-decoration:none}
   <!-- SOURCE NOTE -->
   <div class="source-note">
     <span>📡 Data from:</span>
-    <span class="src-tag">goodreturns.in</span>
-    <span class="src-tag">bankbazaar.com</span>
-    <span>· Scraped every 15 min by your Singapore server</span>
+    <span class="src-tag">metals.dev API</span>
+    <span class="src-tag">open.er-api.com</span>
+    <span>· Fetched once daily · Cached on server</span>
     <span id="rateTs">—</span>
   </div>
 
@@ -343,8 +343,8 @@ footer a{color:var(--gold);text-decoration:none}
 
   <!-- DISCLAIMER -->
   <div class="disclaimer">
-    <strong>📌 Note:</strong> Prices sourced from <a href="https://www.goodreturns.in/gold-rates/hyderabad.html" target="_blank">goodreturns.in</a> (Hyderabad rates) and <a href="https://www.bankbazaar.com/commodity-price/copper-price.html" target="_blank">bankbazaar.com</a>.
-    These are indicative market rates — actual jeweller prices may vary slightly by city.
+    <strong>📌 Note:</strong> Prices sourced from <a href="https://metals.dev" target="_blank">metals.dev</a> (international spot prices in INR) and USD/INR rate from <a href="https://open.er-api.com" target="_blank">open.er-api.com</a>.
+    Actual jeweller prices may be slightly higher due to local import duties and IBJA/MMTC premiums.
     <strong>GST not included:</strong> Add 3% GST on gold &amp; silver; 18% GST on copper. Making charges (₹150–600/gram for gold jewellery) are separate.
     <br><br>
     <strong>Karat guide:</strong>
@@ -360,7 +360,7 @@ footer a{color:var(--gold);text-decoration:none}
 
   <footer>
     <span>© 2025 <a href="https://udata.in" target="_blank">udata.in</a> · gold.udata.in</span>
-    <span>Indicative rates only · Not financial advice · Auto-refreshes every 15 min</span>
+    <span>Indicative rates only · Not financial advice · Updated daily</span>
   </footer>
 
 </div>
@@ -420,18 +420,15 @@ function row(name, purity, p1, p10, cls, feat) {
 }
 
 // ── LOAD ────────────────────────────────────────────────────────────
-let autoTimer;
-
 async function loadPrices() {
   const btn = document.getElementById('refreshBtn');
   btn.classList.add('spin');
-  document.getElementById('statusBar').textContent = '⏳ Fetching live prices from server...';
+  document.getElementById('statusBar').textContent = '⏳ Fetching prices from server...';
   document.getElementById('errBox').style.display    = 'none';
   document.getElementById('staleWarn').style.display = 'none';
   document.getElementById('goldRows').innerHTML   = skelRows(2);
   document.getElementById('silverRows').innerHTML = skelRows(2);
   document.getElementById('copperRows').innerHTML = skelRows(2);
-  clearTimeout(autoTimer);
 
   try {
     const res  = await fetch('/api/prices');
@@ -472,7 +469,7 @@ async function loadPrices() {
 
     document.getElementById('rateTs').textContent    = 'Updated: ' + (data.updated_ist || '—');
     document.getElementById('statusBar').textContent =
-      '✅ Prices loaded · Source: ' + data.source + ' · Auto-refreshes every 15 min';
+      '✅ Prices loaded · Source: ' + data.source + ' · Updated once daily';
 
   } catch(err) {
     console.error(err);
@@ -487,7 +484,7 @@ async function loadPrices() {
   }
 
   btn.classList.remove('spin');
-  autoTimer = setTimeout(loadPrices, 15 * 60 * 1000);
+  // No auto-refresh timer — prices update once daily, no need to poll
 }
 
 // ── BOOT ────────────────────────────────────────────────────────────
